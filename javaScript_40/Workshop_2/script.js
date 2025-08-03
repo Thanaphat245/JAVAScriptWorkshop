@@ -5,8 +5,7 @@ const list = document.getElementById("list");
 const form = document.getElementById("form");
 const text = document.getElementById("text");
 const amount = document.getElementById("amount");
-let total_minus = 0;
-let total_plus = 0;
+
 
 const dataTransaction = [
     { id: 1, text: "ค่าขนม", amount: -100 },
@@ -16,7 +15,7 @@ const dataTransaction = [
 let transaction = dataTransaction;
 
 function init() {
-    list.inertHTML = '';
+    list.innerHTML = "";
     transaction.forEach(addDataToList);//การลูปข้อมูลที่มาจาก data transaction
     calculateManey();
 }
@@ -26,7 +25,6 @@ function autoID() {
 function addDataToList(transaction) {
     const symbol = transaction.amount < 0 ? '-' : '+';
     const status = transaction.amount < 0 ? 'minus' : 'plus';
-    transaction.amount < 0 ? total_minus += transaction.amount : total_plus += transaction.amount;
     const item = document.createElement('li');
     // result = formatNumber(Math.abs(transaction.amount));ทำเเบบอาจารย์ย่อ เก็บ ไว้ ใน result
     item.classList.add(status);
@@ -43,6 +41,9 @@ function calculateManey() {
     //const income = amount.filter(item => item > 0).reduce((result, item) => (result += item), 0); filter คือ เอาเเค่ค่า+จาก item>0
     //รายจ่าย ทำตามคลิป
     //const expense = amount.filter(item => item < 0).reduce((result, item) => (result += item), 0); filter คือ เอาเเค่ค่า+จาก item>0
+    const total_minus = amounts.filter(item => item < 0).reduce((result, item) => (result += item), 0);
+    const total_plus = amounts.filter(item => item > 0).reduce((result, item) => (result += item), 0);
+    console.log(total_minus)
     balance.innerText = `฿ ${formatNumber(total)}`;
     maney_minus.innerText = `฿ ${formatNumber(Math.abs(total_minus))}`;
     maney_plus.innerText = `฿ ${formatNumber(Math.abs(total_plus))}`;
