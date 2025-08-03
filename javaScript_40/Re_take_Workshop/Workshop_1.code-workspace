@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "../Workshop_1"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Workshop_1"
+	}
+}
